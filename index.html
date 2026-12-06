@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Luminelle Atelier - Korean Herbal Skincare</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Jost:wght@300;400;500;600&family=Noto+Serif+KR:wght@400;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <a class="logo" href="#">Hanbang Atelier</a>
+    <div class="tools">
+      <input id="q" type="search" placeholder="Search" aria-label="Search products">
+      <button class="cart-btn" id="open-cart">Cart<span id="cart-count">0</span></button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-text">
+      <h1>Pretty in pink skincare.</h1>
+      <p>Soft, gentle Korean-inspired skincare with rice, ginseng and plum.</p>
+      <a class="btn" href="#shop">Shop now ♡</a>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="pack bottle" style="--c:#f7b6c9"><span class="lbl">인삼</span></div>
+      <div class="pack tube" style="--c:#fff0f4"><span class="lbl">쌀</span></div>
+      <div class="pack jarp" style="--c:#e6d6f3"><span class="lbl">한방</span></div>
+    </div>
+  </section>
+
+  <section class="section" id="shop">
+    <h2>Shop our products</h2>
+    <div class="tabs" id="tabs"></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <footer>
+    <p>2026 ...</p>
+  </footer>
+
+  <div id="overlay"></div>
+  <aside id="cart" aria-label="Shopping cart">
+    <div class="cart-head">
+      <h2>Cart</h2>
+      <button class="close" id="close-cart" aria-label="Close cart">×</button>
+    </div>
+    <ul id="items"></ul>
+    <div class="total"><span>Subtotal</span><span id="total">$0.00</span></div>
+    <button class="btn" id="checkout">Check out</button>
+    <p id="msg" role="status"></p>
+  </aside>
+
+  <script src="script.js"></script>
+</body>
+</html>
