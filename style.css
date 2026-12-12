@@ -81,6 +81,7 @@ h3 { font-size: 1.5rem; }
 .btn:hover {
   background: var(--rose-dark);
 }
+
 .site-header {
   display: flex;
   justify-content: space-between;
@@ -124,4 +125,22 @@ h3 { font-size: 1.5rem; }
   padding: 0.4rem 1.1rem;
   border-radius: 999px;
   background: var(--petal);
+}
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4rem;
+  padding: 3.5rem 5%;
+  background: var(--petal);
+}
+
+.hero-text {
+  flex: 1;
+  max-width: 480px;
+}
+
+.hero-text p {
+  margin: 1rem 0 1.8rem;
+  font-size: 1.15rem;
 }
