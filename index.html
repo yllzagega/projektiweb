@@ -12,48 +12,74 @@
 </head>
 <body>
 
-  <header>
-    <a class="logo" href="#">Hanbang Atelier</a>
-    <div class="tools">
-      <input id="q" type="search" placeholder="Search" aria-label="Search products">
-      <button class="cart-btn" id="open-cart">Cart<span id="cart-count">0</span></button>
-    </div>
+  <header class="site-header">
+    <a class="logo" href="index.html">Luminelle Atelier</a>
+    <nav aria-label="Main navigation">
+      <ul>
+        <li><a href="index.html" aria-current="page">Home</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="login.html">Login</a></li>
+        <li><a href="register.html" class="nav-cta">Register</a></li>
+      </ul>
+    </nav>
   </header>
 
   <section class="hero">
     <div class="hero-text">
       <h1>Pretty in pink skincare.</h1>
-      <p>Soft, gentle Korean-inspired skincare with rice, ginseng and plum.</p>
-      <a class="btn" href="#shop">Shop now ♡</a>
+      <p>Soft, gentle Korean-inspired skincare with rice, NAD+ and centella.</p>
+      <a class="btn" href="products.html">Shop now ♡</a>
     </div>
-    <div class="hero-art" aria-hidden="true">
-      <div class="pack bottle" style="--c:#f7b6c9"><span class="lbl">인삼</span></div>
-      <div class="pack tube" style="--c:#fff0f4"><span class="lbl">쌀</span></div>
-      <div class="pack jarp" style="--c:#e6d6f3"><span class="lbl">한방</span></div>
-    </div>
-  </section>
+    <div class="slider-wrap">
+        <div class="slider" id="slider" aria-roledescription="carousel" aria-label="Featured products">
+          <div class="slides">
+            <figure class="slide">
+              <img src="images/foto1.jpg" alt="Centella glow serum">
+              <figcaption>Centella Glow Serum</figcaption>
+            </figure>
+            <figure class="slide">
+              <img src="images/foto2.jpg" alt="Rice milk cleanser">
+              <figcaption>Rice Milk Cleanser</figcaption>
+            </figure>
+            <figure class="slide">
+              <img src="images/foto3.jpg" alt="NAD+ moisturizing cream">
+              <figcaption>NAD+ Cream</figcaption>
+            </figure>
+          </div>
+          <button class="arrow prev" id="prev" aria-label="Previous slide"></button>
+          <button class="arrow next" id="next" aria-label="Next slide"></button>
+        </div>
+        <div class="dots" id="dots"></div>
+      </div>
+    </section>
 
-  <section class="section" id="shop">
-    <h2>Shop our products</h2>
-    <div class="tabs" id="tabs"></div>
-    <div class="grid" id="grid"></div>
-  </section>
+  <section class="section">
+     <section class="section">
+      <h2>Our favourite ingredients</h2>
+      <div class="cards">
+        <article class="card">
+          <span class="kr" aria-hidden="true">인삼</span>
+          <h3>NAD+</h3>
+          <p>Fuel cellular repair for firmer, brighter, younger-looking skin.</p>
+        </article>
+        <article class="card">
+          <span class="kr" aria-hidden="true">쌀</span>
+          <h3>Rice</h3>
+          <p>Softens and brightens for a smooth, milky finish.</p>
+        </article>
+        <article class="card">
+          <span class="kr" aria-hidden="true">자두</span>
+          <h3>Centella</h3>
+          <p>Nature’s ultimate rescue for stressed, sensitive skin.</p>
+        </article>
+      </div>
+    </section>
+  </main>
 
   <footer>
-    <p>2026 ...</p>
+    <p>Luminelle. Made with love for your skin.</p>
   </footer>
-
-  <div id="overlay"></div>
-  <aside id="cart" aria-label="Shopping cart">
-    <div class="cart-head">
-      <h2>Cart</h2>
-      <button class="close" id="close-cart" aria-label="Close cart">×</button>
-    </div>
-    <ul id="items"></ul>
-    <div class="total"><span>Subtotal</span><span id="total">$0.00</span></div>
-    <button class="btn" id="checkout">Check out</button>
-    <p id="msg" role="status"></p>
-  </aside>
 
   <script src="script.js"></script>
 </body>
