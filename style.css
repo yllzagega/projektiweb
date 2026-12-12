@@ -6,4 +6,122 @@
   --tan: #d6578a;
   --tan2: #fde0ea;
   --line: #f5d5df;
+  --blush: #fff5f8;
+  --petal: #fadce6;
+  --pink: #f7b6c9;
+  --rose: #e0709a;
+  --rose-dark: #c9507d;
+  --lilac: #ebdff6;
+  --text: #5b3347;
+  --muted: #8e6b7a;
+  --white: #ffffff;
+  --radius: 18px;
+  --shadow: 0 8px 24px rgba(224, 112, 154, 0.15);
+  --font-head: "Cormorant Garamond", serif;
+  --font-body: "Jost", sans-serif;
+}
+
+*{
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  font-family: var(--font-body);
+  color: var(--text);
+  background: var(--blush);
+  line-height: 1.6;
+}
+main {
+  flex: 1;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: var(--rose-dark);
+}
+
+h1, h2, h3 {
+  font-family: var(--font-head);
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+h1 { font-size: 3.4rem; }
+h2 { font-size: 2.3rem; }
+h3 { font-size: 1.5rem; }
+
+:focus-visible {
+  outline: 3px solid var(--rose);
+  outline-offset: 2px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 0.7rem 1.7rem;
+  border: none;
+  border-radius: 999px;
+  background: var(--rose);
+  color: var(--white);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.btn:hover {
+  background: var(--rose-dark);
+}
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 5%;
+  background: var(--white);
+  border-bottom: 2px solid var(--petal);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.logo {
+  font-family: var(--font-head);
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: var(--rose-dark);
+  text-decoration: none;
+}
+
+.site-header nav ul {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  list-style: none;
+}
+
+.site-header nav a {
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.site-header nav a:hover,
+.site-header nav a[aria-current="page"] {
+  color: var(--rose);
+}
+
+.site-header nav .nav-cta {
+  padding: 0.4rem 1.1rem;
+  border-radius: 999px;
+  background: var(--petal);
 }
