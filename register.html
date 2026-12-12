@@ -23,4 +23,82 @@
         <li><a href="register.html" class="nav-cta" aria-current="page">Register</a></li>
       </ul>
     </nav>
+     </header>
+     <main>
+    <section class="section">
+      <div class="auth-box">
+        <h2>Create your account ♡</h2>
+        <p class="sub">Join us for gentle skincare and sweet offers.</p>
+
+        <form id="register-form" novalidate>
+          <div class="field">
+            <label for="name">Full name</label>
+            <input type="text" id="name" name="name" placeholder="Your name" required>
+          </div>
+
+          <div class="field">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" required>
+          </div>
+
+          <div class="field">
+            <label for="password">Password</label>
+            <div class="pw-wrap">
+              <input type="password" id="password" name="password" placeholder="At least 6 characters" required>
+              <button type="button" class="toggle-pw" data-target="password" aria-label="Show or hide password">Show</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="confirm">Confirm password</label>
+            <div class="pw-wrap">
+              <input type="password" id="confirm" name="confirm" placeholder="Repeat your password" required>
+              <button type="button" class="toggle-pw" data-target="confirm" aria-label="Show or hide password">Show</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="concern">Main skin concern</label>
+            <select id="concern" name="concern" required>
+              <option value="">Choose one</option>
+              <option value="dryness">Dryness</option>
+              <option value="acne">Acne</option>
+              <option value="dullness">Dullness</option>
+              <option value="aging">Fine lines</option>
+            </select>
+          </div>
+
+          <fieldset class="field">
+            <legend>Your skin type</legend>
+            <div class="radio-group">
+              <label class="check"><input type="radio" name="skin" value="dry" required> Dry</label>
+              <label class="check"><input type="radio" name="skin" value="oily"> Oily</label>
+              <label class="check"><input type="radio" name="skin" value="combination"> Combination</label>
+              <label class="check"><input type="radio" name="skin" value="sensitive"> Sensitive</label>
+            </div>
+          </fieldset>
+
+          <label class="check">
+            <input type="checkbox" name="newsletter"> Send me skincare tips and offers
+          </label>
+          <label class="check">
+            <input type="checkbox" name="terms" required> I agree to the terms
+          </label>
+
+          <button type="submit" class="btn">Create account</button>
+          <p class="form-msg" role="status"></p>
+        </form>
+
+        <p class="switch">Already have an account? <a href="login.html">Log in</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© 2026 Hanbang Atelier ♡ Made with love for your skin.</p>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
   </header>
