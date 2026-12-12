@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Products - Luminelle Atelier</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Jost:wght@300;400;500;600&family=Noto+Serif+KR:wght@400;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <a class="logo" href="index.html">Luminelle Atelier</a>
+    <nav aria-label="Main navigation">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html" aria-current="page">Products</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="login.html">Login</a></li>
+        <li><a href="register.html" class="nav-cta">Register</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="section" id="shop">
+      <h2>Shop our products</h2>
+
+      <div class="toolbar">
+        <input id="q" type="search" placeholder="Search products" aria-label="Search products">
+        <button class="btn" id="open-cart">Cart (<span id="cart-count">0</span>)</button>
+      </div>
+
+      <div class="tabs" id="tabs"></div>
+      <div class="grid" id="grid"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Luminelle. Made with love for your skin.</p>
+  </footer>
+
+  <div id="overlay"></div>
+  <aside id="cart" aria-label="Shopping cart">
+    <div class="cart-head">
+      <h2>Your cart</h2>
+      <button class="close" id="close-cart" aria-label="Close cart">×</button>
+    </div>
+    <ul id="items"></ul>
+    <div class="total"><span>Subtotal</span><span id="total">$0.00</span></div>
+    <button class="btn" id="checkout">Check out</button>
+    <p id="msg" role="status"></p>
+  </aside>
+
+  <script src="script.js"></script>
+</body>
+</html>
