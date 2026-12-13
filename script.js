@@ -16,3 +16,60 @@ tabs.addEventListener("click", (e) => {
   });
 
   search.addEventListener("input", renderProducts);
+grid.addEventListener("click", (e) => {
+    if (e.target.dataset.add) addToCart(Number(e.target.dataset.add));
+  });
+
+  itemsList.addEventListener("click", (e) => {
+    if (e.target.dataset.action) changeQty(Number(e.target.dataset.id), e.target.dataset.action);
+  });
+
+  $("#open-cart").addEventListener("click", () => openCart(true));
+  $("#close-cart").addEventListener("click", () => openCart(false));
+  overlay.addEventListener("click", () => openCart(false));
+
+  $("#checkout").addEventListener("click", () => {
+    if (cart.length === 0) {
+      msg.textContent = "Your cart is empty.";
+      return;
+    }
+    cart = [];
+    renderCart();
+    msg.textContent = "Thank you for your order ♡";
+  });
+
+  renderTabs();
+  renderProducts();
+  renderCart();
+}
+
+function initPasswordToggles() {
+  document.querySelectorAll(".toggle-pw").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const input = document.getElementById(btn.dataset.target);
+      const show = input.type === "password";
+      input.type = show ? "text" : "password";
+      btn.textContent = show ? "Hide" : "Show";
+    });
+  });
+}
+
+function showMessage(form, text, type) {
+  const box = form.querySelector(".form-msg");
+  box.textContent = text;
+  box.className = "form-msg " + type;
+}
+function initForms() {
+  const loginForm = $("#login-form");
+  const registerForm = $("#register-form");
+
+  if (loginForm) {
+    loginForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!loginForm.email.value.includes("@") || loginForm.password.value === "") {
+        showMessage(loginForm, "Please enter a valid email and your password.", "error");
+        return;
+      }
+      showMessage(loginForm, "Welcome back ♡", "success");
+    });
+  }
