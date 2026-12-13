@@ -8,3 +8,11 @@ const products = [
   { id: 7, name: "Collagen Face Mask",  category: "Mask",    price: 5, img: "images/foto10.jpeg" },
   { id: 8, name: "Niacinamide Face Mask",  category: "Mask",    price: 5, img: "images/foto11.jpeg" },
 ];
+tabs.addEventListener("click", (e) => {
+    if (!e.target.dataset.cat) return;
+    activeCategory = e.target.dataset.cat;
+    renderTabs();
+    renderProducts();
+  });
+
+  search.addEventListener("input", renderProducts);
