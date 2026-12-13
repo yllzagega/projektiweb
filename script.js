@@ -6,5 +6,5 @@ const products = [
   { id: 5, name: "NAD+ Mouisturizing Cream", category: "Moisturize", price: 32, img: "images/foto3.jpeg" },
   { id: 6, name: "Hyaluronic Acid Gel Cream", category: "Moisturize", price: 30, img: "images/foto9.jpeg" },
   { id: 7, name: "Collagen Face Mask",  category: "Mask",    price: 5, img: "images/foto10.jpeg" },
-  { id: 7, name: "Niacinamide Face Mask",  category: "Mask",    price: 5, img: "images/foto11.jpeg" },
+  { id: 8, name: "Niacinamide Face Mask",  category: "Mask",    price: 5, img: "images/foto11.jpeg" },
 ];
