@@ -607,3 +607,55 @@ h3 { font-size: 1.5rem; }
   margin-top: 1.2rem;
   text-align: center;
 }
+.site-footer {
+  padding: 1.5rem 5%;
+  background: var(--petal);
+  text-align: center;
+  color: var(--muted);
+}
+
+@media (max-width: 900px) {
+  h1 { font-size: 2.6rem; }
+
+  .hero {
+    flex-direction: column;
+    gap: 2.5rem;
+    text-align: center;
+  }
+
+  .hero-text,
+  .slider-wrap {
+    width: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  h2 { font-size: 1.9rem; }
+
+  .site-header {
+    flex-direction: column;
+    gap: 0.6rem;
+    position: static;
+  }
+
+  .site-header nav ul {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.8rem 1.2rem;
+  }
+
+  .section {
+    padding: 2.5rem 5%;
+  }
+
+  .auth-box {
+    padding: 1.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slides,
+  #cart {
+    transition: none;
+  }
+}
