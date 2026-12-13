@@ -257,3 +257,65 @@ h3 { font-size: 1.5rem; }
   font-size: 2rem;
   color: var(--rose);
 }
+.toolbar {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.toolbar input {
+  flex: 1 1 220px;
+  max-width: 340px;
+  padding: 0.7rem 1.2rem;
+  border: 2px solid var(--pink);
+  border-radius: 999px;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: var(--text);
+  background: var(--white);
+}
+
+.tabs {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 2rem;
+}
+
+.tab {
+  padding: 0.4rem 1.2rem;
+  border: 2px solid var(--pink);
+  border-radius: 999px;
+  background: var(--white);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.tab.active {
+  border-color: var(--rose);
+  background: var(--rose);
+  color: var(--white);
+}
+
+.grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.5rem;
+}
+
+.product {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 250px;
+  max-width: 320px;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--white);
+  box-shadow: var(--shadow);
+}
