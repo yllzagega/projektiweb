@@ -8,6 +8,91 @@ const products = [
   { id: 7, name: "Collagen Face Mask",  category: "Mask",    price: 5, img: "images/foto10.jpeg" },
   { id: 8, name: "Niacinamide Face Mask",  category: "Mask",    price: 5, img: "images/foto11.jpeg" },
 ];
+
+const $ = (selector) => document.querySelector(selector);
+const money = (n) => "$" + n.toFixed(2);
+
+function initSlider() {
+  const slider = $("#slider");
+  if (!slider) return;
+
+  const track = slider.querySelector(".slides");
+  const total = slider.querySelectorAll(".slide").length;
+  const dotsBox = $("#dots");
+  let current = 0;
+  let timer = null;
+
+  for (let i = 0; i < total; i++) {
+    const dot = document.createElement("button");
+    dot.className = "dot";
+    dot.setAttribute("aria-label", "Go to slide " + (i + 1));
+    dot.addEventListener("click", () => { goTo(i); restart(); });
+    dotsBox.appendChild(dot);
+  }
+
+  function goTo(i) {
+    current = (i + total) % total;
+    track.style.transform = "translateX(-" + current * 100 + "%)";
+    dotsBox.querySelectorAll(".dot").forEach((dot, idx) => {
+      dot.classList.toggle("active", idx === current);
+    });
+  }
+
+  function restart() {
+    clearInterval(timer);
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    timer = setInterval(() => goTo(current + 1), 5000);
+  }
+
+  $("#prev").addEventListener("click", () => { goTo(current - 1); restart(); });
+  $("#next").addEventListener("click", () => { goTo(current + 1); restart(); });
+
+  goTo(0);
+  restart();
+}
+
+function initShop() {
+  const grid = $("#grid");
+  if (!grid) return;
+
+  const tabs = $("#tabs");
+  const search = $("#q");
+  const cartPanel = $("#cart");
+  const overlay = $("#overlay");
+  const itemsList = $("#items");
+  const msg = $("#msg");
+
+  let cart = [];
+  let activeCategory = "All";
+
+  function renderTabs() {
+    const categories = ["All", ...new Set(products.map((p) => p.category))];
+    tabs.innerHTML = categories
+      .map((c) => `<button class="tab ${c === activeCategory ? "active" : ""}" data-cat="${c}">${c}</button>`)
+      .join("");
+  }
+
+  function renderProducts() {
+    const term = search.value.trim().toLowerCase();
+    const list = products.filter((p) =>
+      (activeCategory === "All" || p.category === activeCategory) &&
+      p.name.toLowerCase().includes(term)
+    );
+
+    grid.innerHTML = list.length
+      ? list.map((p) => `
+          <article class="product">
+            <img src="${p.img}" alt="${p.name}">
+            <div class="product-info">
+              <h3>${p.name}</h3>
+              <span class="cat">${p.category}</span>
+              <span class="price">${money(p.price)}</span>
+              <button class="btn" data-add="${p.id}">Add to cart</button>
+            </div>
+          </article>`).join("")
+      : '<p class="empty">No products found.</p>';
+  }
+
 tabs.addEventListener("click", (e) => {
     if (!e.target.dataset.cat) return;
     activeCategory = e.target.dataset.cat;
@@ -42,6 +127,7 @@ tabs.addEventListener("click", (e) => {
   renderTabs();
   renderProducts();
   renderCart();
+}
 function initPasswordToggles() {
   document.querySelectorAll(".toggle-pw").forEach((btn) => {
     btn.addEventListener("click", () => {
