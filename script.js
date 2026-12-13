@@ -16,7 +16,8 @@ tabs.addEventListener("click", (e) => {
   });
 
   search.addEventListener("input", renderProducts);
-grid.addEventListener("click", (e) => {
+
+  grid.addEventListener("click", (e) => {
     if (e.target.dataset.add) addToCart(Number(e.target.dataset.add));
   });
 
@@ -41,8 +42,6 @@ grid.addEventListener("click", (e) => {
   renderTabs();
   renderProducts();
   renderCart();
-}
-
 function initPasswordToggles() {
   document.querySelectorAll(".toggle-pw").forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -59,6 +58,7 @@ function showMessage(form, text, type) {
   box.textContent = text;
   box.className = "form-msg " + type;
 }
+
 function initForms() {
   const loginForm = $("#login-form");
   const registerForm = $("#register-form");
@@ -73,3 +73,33 @@ function initForms() {
       showMessage(loginForm, "Welcome back ♡", "success");
     });
   }
+
+  if (registerForm) {
+    registerForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const f = registerForm;
+
+      if (f.elements["name"].value.trim() === "" || !f.email.value.includes("@")) {
+        showMessage(f, "Please enter your name and a valid email.", "error");
+      } else if (f.password.value.length < 6) {
+        showMessage(f, "Password must have at least 6 characters.", "error");
+      } else if (f.password.value !== f.confirm.value) {
+        showMessage(f, "Passwords do not match.", "error");
+      } else if (f.concern.value === "") {
+        showMessage(f, "Please choose your main skin concern.", "error");
+      } else if (!f.skin.value) {
+        showMessage(f, "Please choose your skin type.", "error");
+      } else if (!f.terms.checked) {
+        showMessage(f, "Please agree to the terms.", "error");
+      } else {
+        showMessage(f, "Your account was created ♡", "success");
+        f.reset();
+      }
+    });
+  }
+}
+
+initSlider();
+initShop();
+initPasswordToggles();
+initForms();
