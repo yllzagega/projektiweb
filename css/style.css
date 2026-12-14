@@ -2,7 +2,7 @@
   --bg: #fff;
   --soft: #fff3f6;
   --ink: #3d1a2b;
-  --muted: #8e6b7a;
+  --muted: #98687a;
   --tan: #d6578a;
   --tan2: #fde0ea;
   --line: #f5d5df;
@@ -13,7 +13,7 @@
   --rose-dark: #c9507d;
   --lilac: #ebdff6;
   --text: #5b3347;
- ;
+  --muted: #8e6b7a;
   --white: #ffffff;
   --radius: 18px;
   --shadow: 0 8px 24px rgba(224, 112, 154, 0.15);
